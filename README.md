@@ -1,5 +1,7 @@
 # Atlas Tercih Asistanı — Tanıtım Sitesi
 
+🌐 **[Tanıtım sitesini aç](https://kesergen-svg.github.io/tercih-asistan--site/)**
+
 Atlas Tercih Asistanı'nın herkese açık tanıtım sayfasıdır.
 
 Bu depo yalnızca statik tanıtım dosyalarını içerir. Uygulamanın kaynak kodu,
