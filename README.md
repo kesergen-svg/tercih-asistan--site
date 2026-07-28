@@ -1,6 +1,8 @@
 # Atlas Tercih Asistanı — Tanıtım Sitesi
 
-🌐 **[Tanıtım sitesini aç](https://kesergen-svg.github.io/tercih-asistan--site/)**
+## 🌐 [CANLI TANITIM SİTESİNİ AÇ](https://kesergen-svg.github.io/tercih-asistan--site/)
+
+**Site adresi:** https://kesergen-svg.github.io/tercih-asistan--site/
 
 Atlas Tercih Asistanı'nın herkese açık tanıtım sayfasıdır.
 
