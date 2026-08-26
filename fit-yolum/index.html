@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Fit Yolum" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <title>Fit Yolum</title>
+  <style>
+    :root { --bg:#f5f7f6; --card:#fff; --ink:#13201d; --muted:#6b7c77; --brand:#0f766e; --brand2:#115e59; --line:#dce7e3; --soft:#e7f5f2; --warn:#fff7ed; }
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+    header{padding:calc(18px + env(safe-area-inset-top)) 18px 18px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff}
+    header h1{margin:0;font-size:28px} header p{margin:6px 0 0;opacity:.92}
+    main{max-width:760px;margin:0 auto;padding:16px 14px 96px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:-28px}
+    .stat,.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 20px rgba(13,40,33,.06)}
+    .stat{padding:14px 12px;text-align:center}.stat b{display:block;font-size:19px}.stat span{font-size:12px;color:var(--muted)}
+    .card{padding:16px;margin-top:12px}.card h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted)}
+    .meal{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line)} .meal:first-of-type{border-top:0}
+    .time{font-weight:700;color:var(--brand);min-width:50px}.meal-main{flex:1}.meal-main b{display:block;margin-bottom:4px}.meal-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+    button,.btn{border:0;border-radius:12px;padding:9px 12px;font-size:14px;font-weight:700;background:var(--soft);color:var(--brand2)}
+    button.primary{background:var(--brand);color:#fff}.done{opacity:.52}.done .meal-main{text-decoration:line-through}
+    .water{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}.glass{height:42px;padding:0;border:2px solid #99d5cb;background:#fff}.glass.on{background:#99d5cb}
+    .progress{height:10px;background:#e6ece9;border-radius:99px;overflow:hidden;margin:8px 0 4px}.progress>i{display:block;height:100%;background:var(--brand);width:0}
+    input,select{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);font-size:16px;background:#fff;color:var(--ink)}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:8px;margin-top:10px}.notice{background:var(--warn);border-radius:14px;padding:12px;font-size:14px}
+    .tabs{position:fixed;left:0;right:0;bottom:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:20}
+    .tabs-inner{max-width:760px;width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.tab{padding:9px 4px;font-size:11px;background:transparent;color:var(--muted)}.tab.active{background:var(--soft);color:var(--brand2)}
+    section.view{display:none}section.view.active{display:block}.day{margin-top:10px}.day summary{font-weight:800;cursor:pointer;padding:10px 0}.foodline{padding:7px 0;border-top:1px dashed var(--line);font-size:14px}
+    ul.shop{padding-left:20px}.pill{display:inline-block;padding:5px 9px;border-radius:99px;background:var(--soft);font-size:12px;color:var(--brand2);margin:3px}
+    .metricline{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+    .score{font-size:34px;font-weight:900;color:var(--brand);line-height:1}
+    .canvas-wrap{width:100%;overflow:hidden}.canvas-wrap canvas{width:100%;height:190px;display:block}
+    .cheat-list{margin-top:10px}.cheat-item{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+    @media(max-width:430px){.grid{grid-template-columns:repeat(3,1fr)}.stat{padding:12px 6px}.row{grid-template-columns:1fr}.water{grid-template-columns:repeat(4,1fr)}}
+  </style>
+</head>
+<body>
+<header><h1>Fit Yolum</h1><p>86 kg → hedef 78 kg • sürdürülebilir plan</p></header>
+<main>
+  <section id="today" class="view active">
+    <div class="grid">
+      <div class="stat"><b id="currentWeight">86.0</b><span>Güncel kg</span></div>
+      <div class="stat"><b id="lostWeight">0.0</b><span>Verilen kg</span></div>
+      <div class="stat"><b id="leftWeight">8.0</b><span>Kalan kg</span></div>
+    </div>
+    <div class="card"><h2>Bugünün planı</h2><div id="meals"></div></div>
+    <div class="card"><h2>Su takibi <span class="muted" id="waterText"></span></h2><div class="water" id="water"></div></div>
+    <div class="card"><h2>Bugünün başarısı</h2><div class="score" id="dailyScore">0%</div><p class="muted" id="dailyScoreText">Öğün, su ve yürüyüş ilerlemesine göre hesaplanır.</p></div>
+    <div class="card"><h2>Kaçamak yaptım</h2><div class="row"><input id="cheatText" type="text" placeholder="Örn. 2 dilim pizza"><button class="primary" id="saveCheat">Kaydet</button></div><div class="cheat-list" id="cheatToday"></div></div>
+    <div class="card"><h2>Çok acıktım</h2><div class="notice" id="rescueText">Kontrollü bir kurtarma seçeneği görmek için butona bas.</div><div class="actions"><button class="primary" id="rescueBtn">Kurtarma seçeneği getir</button></div></div>
+  </section>
+  <section id="week" class="view"><div class="card"><h2>Haftalık beslenme planı</h2><div id="weekList"></div></div></section>
+  <section id="snacks" class="view"><div class="card"><h2>Ara öğün havuzu</h2><p class="muted">Sadece meyve yerine mümkün olduğunca protein/sağlıklı yağ eşlik etsin.</p><div id="snackList"></div></div></section>
+  <section id="track" class="view">
+    <div class="card"><h2>Kilo kaydı</h2><div class="row"><div><label class="muted">Bugünkü kilo</label><input id="weightInput" type="number" inputmode="decimal" step="0.1" min="50" max="150" placeholder="85.6"></div><div><label class="muted">Tarih</label><input id="weightDate" type="date"></div></div><div class="actions"><button class="primary" id="saveWeight">Kaydet</button></div><div class="progress"><i id="weightProgress"></i></div><small class="muted" id="progressText"></small><div class="canvas-wrap"><canvas id="weightChart" width="680" height="190" aria-label="Haftalık kilo grafiği"></canvas></div><div id="weightHistory" style="margin-top:12px"></div></div>
+    <div class="card"><h2>Bel çevresi</h2><div class="row"><div><label class="muted">Bel çevresi (cm)</label><input id="waistInput" type="number" inputmode="decimal" step="0.1" min="50" max="180" placeholder="Örn. 98.0"></div><button class="primary" id="saveWaist">Bugünü kaydet</button></div><div id="waistHistory" style="margin-top:12px"></div></div>
+    <div class="card"><h2>Yürüyüş</h2><div class="row"><input id="walkMin" type="number" min="0" max="300" placeholder="Dakika"><button class="primary" id="saveWalk">Bugünü kaydet</button></div><p class="muted" id="walkInfo"></p></div>
+  </section>
+  <section id="shop" class="view"><div class="card"><h2>Haftalık alışveriş listesi</h2><div id="shopList"></div></div></section>
+</main>
+<nav class="tabs"><div class="tabs-inner"><button class="tab active" data-tab="today">Bugün</button><button class="tab" data-tab="week">Hafta</button><button class="tab" data-tab="snacks">Ara öğün</button><button class="tab" data-tab="track">Takip</button><button class="tab" data-tab="shop">Alışveriş</button></div></nav>
+<script src="app.js"></script>
+</body></html>
